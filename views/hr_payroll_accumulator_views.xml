@@ -1,0 +1,123 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+    <!-- ========================================================= -->
+    <!-- Acumuladores - Tree                                      -->
+    <!-- ========================================================= -->
+
+    <record id="view_hr_payroll_accumulator_tree" model="ir.ui.view">
+        <field name="name">hr.payroll.accumulator.tree</field>
+        <field name="model">hr.payroll.accumulator</field>
+        <field name="arch" type="xml">
+            <list string="Acumuladores">
+                <field name="employee_id"/>
+                <field name="accumulator_type_id"/>
+                <field name="amount"/>
+            </list>
+        </field>
+    </record>
+
+
+    <!-- ========================================================= -->
+    <!-- Acumuladores - Form                                      -->
+    <!-- ========================================================= -->
+
+    <record id="view_hr_payroll_accumulator_form" model="ir.ui.view">
+        <field name="name">hr.payroll.accumulator.form</field>
+        <field name="model">hr.payroll.accumulator</field>
+        <field name="arch" type="xml">
+            <form string="Acumulador">
+                <sheet>
+
+                    <group>
+                        <group>
+                            <field name="employee_id"/>
+                            <field name="accumulator_type_id"/>
+                        </group>
+
+                        <group>
+                            <field name="amount"/>
+
+                        </group>
+                    </group>
+                <notebook>
+                <page string="Historial" name="accumulator_history">
+                    <field name="line_ids" readonly="1">
+                        <list>
+                            <field name="payslip_id"/>
+                            <field name="date_to"/>
+                            <field name="year"/>
+                            <field name="month"/>
+                            <field name="amount" sum="Total"/>
+                        </list>
+                    </field>
+                </page>
+            </notebook>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+
+    <!-- ========================================================= -->
+    <!-- Acumuladores - Search                                    -->
+    <!-- ========================================================= -->
+
+    <record id="view_hr_payroll_accumulator_search" model="ir.ui.view">
+        <field name="name">hr.payroll.accumulator.search</field>
+        <field name="model">hr.payroll.accumulator</field>
+        <field name="arch" type="xml">
+            <search string="Buscar acumuladores">
+
+                <field name="employee_id"/>
+                <field name="accumulator_type_id"/>
+
+                <separator/>
+
+
+                <group expand="0" string="Agrupar por">
+                    <filter
+                        name="group_employee"
+                        string="Empleado"
+                        context="{'group_by': 'employee_id'}"
+                    />
+
+                    <filter
+                        name="group_type"
+                        string="Tipo"
+                        context="{'group_by': 'accumulator_type_id'}"
+                    />
+
+                </group>
+
+            </search>
+        </field>
+    </record>
+
+
+    <!-- ========================================================= -->
+    <!-- Acción                                                    -->
+    <!-- ========================================================= -->
+
+    <record id="action_hr_payroll_accumulator" model="ir.actions.act_window">
+        <field name="name">Acumuladores</field>
+        <field name="res_model">hr.payroll.accumulator</field>
+        <field name="view_mode">list,form</field>
+        <field name="search_view_id"
+               ref="view_hr_payroll_accumulator_search"/>
+    </record>
+
+
+    <!-- ========================================================= -->
+    <!-- Menú                                                      -->
+    <!-- ========================================================= -->
+
+    <menuitem
+        id="menu_hr_payroll_accumulator"
+        name="Acumuladores"
+        parent="hr_work_entry_contract_enterprise.menu_hr_payroll_configuration"
+        action="action_hr_payroll_accumulator"
+        sequence="80"
+    />
+
+</odoo>

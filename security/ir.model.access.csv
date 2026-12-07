@@ -1,0 +1,6 @@
+id,name,model_id:id,group_id:id,perm_read,perm_write,perm_create,perm_unlink
+access_hr_payroll_accumulator_user,hr.payroll.accumulator.user,model_hr_payroll_accumulator,hr_payroll.group_hr_payroll_user,1,0,0,0
+access_hr_payroll_accumulator_type_user,hr.payroll.accumulator.type.user,model_hr_payroll_accumulator_type,hr_payroll.group_hr_payroll_user,1,0,0,0
+access_hr_payroll_accumulator_manager,hr.payroll.accumulator.manager,model_hr_payroll_accumulator,hr_payroll.group_hr_payroll_manager,1,1,1,1
+access_hr_payroll_accumulator_type_manager,hr.payroll.accumulator.type.manager,model_hr_payroll_accumulator_type,hr_payroll.group_hr_payroll_manager,1,1,1,1
+access_hr_payroll_accumulator_line_user,hr.payroll.accumulator.line user,model_hr_payroll_accumulator_line,base.group_user,1,1,1,1
